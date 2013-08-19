@@ -1,5 +1,8 @@
 I'm currently developing a SIP protocol stack. The protocol stack will provide me the building blocks to develop my own, primitive, SIP network. Eventually, my network, will run 2 or more instances of a self developed SIP softphone. Those phones, will be serviced in a SIP domain, that supports address resolution. The domain is controlled, by a, self made, SIP proxy server. 
 The Sip phone, must be able to talk to a BudgeTone 200 Grandstream.
 
+
 1. How did I implement dialogs?
 2. How did I implement transactions?
+3. How are my SIP threads managed?
+4. Architectural overview
