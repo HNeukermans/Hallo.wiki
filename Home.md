@@ -9,7 +9,7 @@ The Sip phone, must be able to talk to a BudgeTone 200 Grandstream.
 
 Libraries I used:
 1. NLog
-2. SmartThreadPool
+2. [SmartThreadPool](https://github.com/amibar/SmartThreadPool)
 3. Reactive Framework (rx)
 4. [Compare-Net-Objects](https://github.com/alexandrebaker/Compare-Net-Objects)
 
