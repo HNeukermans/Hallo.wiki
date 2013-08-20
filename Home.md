@@ -11,3 +11,8 @@ Libraries I used:
 1. NLog
 2. SmartThreadPool
 3. Reactive Framework (rx)
+4. Compare-Net-Objects
+
+Code projects which I used as a reference
+1. JSip
+2. Lumisoft (Ivar Lumi)
