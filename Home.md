@@ -11,7 +11,7 @@ Libraries I used:
 1. NLog
 2. SmartThreadPool
 3. Reactive Framework (rx)
-4. Compare-Net-Objects
+4. [Compare-Net-Objects](https://github.com/alexandrebaker/Compare-Net-Objects)
 
 Code projects which I used as a reference
 1. JSip
