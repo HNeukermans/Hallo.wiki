@@ -15,4 +15,4 @@ Libraries I used:
 
 Code projects which I used as a reference
 1. [JSip](http://jsip.java.net/)
-2. Lumisoft (Ivar Lumi)
+2. [Lumisoft](https://github.com/pruiz/LumiSoft.Net)(Ivar Lumi)
