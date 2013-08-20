@@ -1,5 +1,5 @@
 I'm currently developing a SIP protocol stack. The protocol stack will provide me the building blocks to develop my own, primitive, SIP network. Eventually, my network, will run 2 or more instances of a self developed SIP softphone. Those phones, will be serviced in a SIP domain, that supports address resolution. The domain is controlled, by a, self made, SIP proxy server. 
-The Sip phone, must be able to talk to a BudgeTone 200 Grandstream.
+The Sip phone, must be able to talk to a [SIP hard phone: 'BudgeTone 200 Grandstream'](http://www.grandstream.com/user_manuals/BT200_User_Manual.pdf).
 
 
 1. How did I implement dialogs?
