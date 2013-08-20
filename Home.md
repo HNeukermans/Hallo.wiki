@@ -8,11 +8,11 @@ The Sip phone, must be able to talk to a BudgeTone 200 Grandstream.
 4. Architectural overview
 
 Libraries I used:
-1. NLog
+1. [NLog](nlog-project.org)
 2. [SmartThreadPool](https://github.com/amibar/SmartThreadPool)
-3. Reactive Framework (rx)
+3. [Reactive Framework (Rx)](http://msdn.microsoft.com/en-us/data/gg577609.aspx)
 4. [Compare-Net-Objects](https://github.com/alexandrebaker/Compare-Net-Objects)
 
 Code projects which I used as a reference
-1. JSip
+1. [JSip](http://jsip.java.net/)
 2. Lumisoft (Ivar Lumi)
