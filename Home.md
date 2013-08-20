@@ -6,3 +6,8 @@ The Sip phone, must be able to talk to a BudgeTone 200 Grandstream.
 2. How did I implement transactions?
 3. How are my SIP threads managed?
 4. Architectural overview
+
+Libraries I used:
+1. NLog
+2. SmartThreadPool
+3. Reactive Framework (rx)
