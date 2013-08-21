@@ -6,7 +6,7 @@ The Sip phone, must be able to talk to a SIP hard phone: ['BudgeTone 200 Grandst
 2. How did I implement transactions?
 3. How are my SIP threads managed?
 4. Architectural overview
-5. NUnit
+
 
 Libraries I used:
 1. [NLog](nlog-project.org)
