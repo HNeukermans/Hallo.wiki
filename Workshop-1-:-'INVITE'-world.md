@@ -12,12 +12,46 @@ A SIP message is quite a large object, so we would like some sort of builder or 
 
 ### Start coding ...
 
-`_ipAddress = Dns.GetHostAddresses(string.Empty).Where(a => a.AddressFamily == AddressFamily.InterNetwork).First();
+This piece of code shows a snippet from the class WorkShop1, which you can find in Hallo.WorkShops project.
+It creates 2 separate SIP providers, each listening on a different udp endpoint.
+```csharp 
+    _ipAddress = Dns.GetHostAddresses(string.Empty).Where(a => a.AddressFamily == AddressFamily.InterNetwork).First();  
+            
+    /*create stack*/
+    _stack = new SipStack();
 
-            _stack = new SipStack();
-
-            _senderProvider = _stack.CreateSipProvider(_stack.CreateUdpListeningPoint(_ipAddress, 12345));
-            _receiverProvider = _stack.CreateSipProvider(_stack.CreateUdpListeningPoint(_ipAddress, 23456));
+    /*create sipproviders*/
+    _senderProvider = _stack.CreateSipProvider(_stack.CreateUdpListeningPoint(_ipAddress, 12345));
+    _receiverProvider = _stack.CreateSipProvider(_stack.CreateUdpListeningPoint(_ipAddress, 23456));
            
-            var listener = new SipListener();
-            _receiverProvider.AddSipListener(listener);`
+    /*create a listener and register it against the receiver provider*/
+    var listener = new SipListener();
+    _receiverProvider.AddSipListener(listener);       
+```
+
+In the next code block, we show the implementation fo the ISipListener. for demo purposes, our listener, does nothing more them write the message 'method' to the console.
+
+```csharp
+    public class SipListener : ISipListener
+    {
+
+        public void ProcessTimeOut(SipTimeOutEvent timeOutEvent)
+        {
+
+        }
+
+        public void ProcessRequest(SipRequestEvent requestEvent)
+        {
+            Console.WriteLine("Received '{0}' message", requestEvent.Request.CSeq.Command);
+
+            /*prevent a exception from being thrown*/
+            requestEvent.IsSent = true;
+        }
+
+        public void ProcessResponse(SipResponseEvent responseEvent)
+        {
+
+        }
+    }
+
+```
