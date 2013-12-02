@@ -29,16 +29,9 @@ It creates 2 separate SIP providers, each listening on a different udp endpoint.
     _receiverProvider.AddSipListener(listener);       
 ```
 
-In the next code block, we show the implementation of the ISipListener. For demo purposes, our listener, simply writes the 'Command' of the message to the console.
+In the next code block, we show the ProcessRequest() method implementation of the ISipListener. For demo purposes, our listener, simply writes the 'Command' of the message to the console.
 
 ```csharp
-    public class SipListener : ISipListener
-    {
-
-        public void ProcessTimeOut(SipTimeOutEvent timeOutEvent)
-        {
-
-        }
 
         public void ProcessRequest(SipRequestEvent requestEvent)
         {
@@ -48,10 +41,43 @@ In the next code block, we show the implementation of the ISipListener. For demo
             requestEvent.IsSent = true;
         }
 
-        public void ProcessResponse(SipResponseEvent responseEvent)
-        {
-
-        }
-    }
-
 ```
+
+To create the message we are going to use the AddressFactory, the HeaderFactory, and the MessageFactory, all together.
+```csharp
+    private SipRequest CreateInvite()
+    {
+            /*create the 'INVITE' message*/
+            var addressFactory = _stack.CreateAddressFactory();
+            var headerFactory = _stack.CreateHeaderFactory();
+            var messageFactory = _stack.CreateMessageFactory();
+
+            var senderSipUri = addressFactory.CreateUri(string.Empty, new IPEndPoint(_ipAddress, 12345).ToString());
+            var senderSipAddress = addressFactory.CreateAddress(string.Empty, senderSipUri);
+
+            var receiverSipUri = addressFactory.CreateUri(string.Empty, new IPEndPoint(_ipAddress, 23456).ToString());
+            var receiverSipAddress = addressFactory.CreateAddress(string.Empty, senderSipUri);
+
+            var toHeader = headerFactory.CreateToHeader(receiverSipAddress);
+            var fromHeader = headerFactory.CreateFromHeader(senderSipAddress, SipUtil.CreateTag());
+            var cseqHeader = headerFactory.CreateSCeqHeader(SipMethods.Invite, 1);
+            var callIdheader = headerFactory.CreateCallIdHeader(SipUtil.CreateCallId());
+            var viaHeader = headerFactory.CreateViaHeader(_ipAddress, 12345, SipConstants.Udp, SipUtil.CreateBranch());
+            var maxForwardsHeader = headerFactory.CreateMaxForwardsHeader();
+            var request = messageFactory.CreateRequest(
+                receiverSipUri,
+                SipMethods.Invite,
+                callIdheader,
+                cseqHeader,
+                fromHeader,
+                toHeader,
+                viaHeader,
+                maxForwardsHeader);
+
+            var contactHeader = headerFactory.CreateContactHeader(senderSipUri);
+            request.Contacts.Add(contactHeader);
+
+            return request;
+        }
+```
+
