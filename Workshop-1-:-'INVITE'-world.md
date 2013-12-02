@@ -12,3 +12,15 @@ A SIP message is quite a large object, so we would like some sort of builder or 
 
 ### Start coding ...
 
+``ipAddress = Dns.GetHostAddresses(string.Empty).Where(a => a.AddressFamily == AddressFamily.InterNetwork).First();
+
+            /*create stack*/
+            _stack = new SipStack();
+
+            /*create sipproviders*/
+            _senderProvider = _stack.CreateSipProvider(_stack.CreateUdpListeningPoint(_ipAddress, 12345));
+            _receiverProvider = _stack.CreateSipProvider(_stack.CreateUdpListeningPoint(_ipAddress, 23456));
+           
+            /*create a listener and register it against the receiver provider*/
+            var listener = new SipListener();
+            _receiverProvider.AddSipListener(listener);``
