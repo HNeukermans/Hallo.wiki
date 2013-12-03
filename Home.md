@@ -5,16 +5,7 @@ May I introduce you to 'Hallo'. 'Hallo' is the name for my code project, that co
 On the menu, I have some workshops prepared for you. The workshops will first guide you through some core concepts in 'Hallo' and then invite you to turn it into real coding practice.
 
 [WorkShop 1: Invite world](https://github.com/Gittermans/Hallo/wiki/Workshop-1-:-'INVITE'-world)
- 
-The protocol stack will provide me the building blocks to develop my own, primitive, SIP network. Eventually, my network, will run 2 or more instances of a self developed SIP softphone. Those phones, will be serviced in a SIP domain, that supports address resolution. The domain is controlled, by a, self made, SIP proxy server. 
-The Sip phone, must be able to talk to a SIP hard phone: ['BudgeTone 200 Grandstream'](http://www.grandstream.com/user_manuals/BT200_User_Manual.pdf).
-
-
-1. How did I implement dialogs?
-2. How did I implement transactions?
-3. How are my SIP threads managed?
-4. Architectural overview
-
+[Workshop 2: Transactions]
 
 Libraries I used:
 1. [NLog](nlog-project.org)
