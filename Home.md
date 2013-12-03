@@ -4,8 +4,9 @@ May I introduce you to 'Hallo'. 'Hallo' is the name for my code project, that co
 
 On the menu, I have some workshops prepared for you. The workshops will first guide you through some core concepts in 'Hallo' and then invite you to turn it into real coding practice.
 
-* [Workshop 1: INVITE world](https://github.com/Gittermans/Hallo/wiki/Workshop-1-:-'INVITE'-world)
-* [Workshop 2: SIP transactions](s)
+* Workshop 1: [INVITE world](https://github.com/Gittermans/Hallo/wiki/Workshop-1-:-'INVITE'-world)
+* Workshop 2: [SIP transactions](s)
+* Workshop 3: [SIP dialogs]
 
 
 
