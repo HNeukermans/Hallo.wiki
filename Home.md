@@ -1,5 +1,5 @@
 I'm currently developing a SIP protocol stack. 
-If your curiuous, then follow the workshop. The workshops will guide you through the core concepts in 'Hallo' and afterwards, you are invited to turn it into real code practice.
+If your curiuous, then follow the workshop. The workshops will first guide you through some core concepts in 'Hallo' and then invite you to turn it into real code practice.
 
 [WorkShop 1: Invite world](https://github.com/Gittermans/Hallo/wiki/Workshop-1-:-'INVITE'-world)
  
