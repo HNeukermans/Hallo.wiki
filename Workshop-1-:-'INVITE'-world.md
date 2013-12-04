@@ -29,7 +29,7 @@ It creates 2 separate SIP providers, each listening on a different udp endpoint.
     _receiverProvider.AddSipListener(listener);       
 ```
 
-In the next code block, we show the ProcessRequest() method implementation of the ISipListener. For demo purposes, our listener, simply writes the 'Command' of the message to the console.
+In the next code block, we show the ProcessRequest() method implementation of the ISipListener. For demo purposes, our listener, simply writes the 'Command' of the message to the console. Note, that you also need to set IsSent to true, on the requestEvent. This is to prevent the stack from returning a 500 error response. 
 
 ```csharp
 
@@ -80,4 +80,16 @@ To create the message we are going to use the AddressFactory, the HeaderFactory,
             return request;
         }
 ```
+To conclude this workshop, we are going to send the message from sender to receiver. Your console output should look like the screenshot below.
 
+```
+            /*start both providers*/
+            _senderProvider.Start();
+            _receiverProvider.Start();
+
+            SipRequest message = CreateInvite();
+
+            _senderProvider.SendRequest(message);
+```
+
+### The output
