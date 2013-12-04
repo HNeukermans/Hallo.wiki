@@ -93,3 +93,4 @@ To conclude this workshop, we are going to send the message from sender to recei
 ```
 
 ### The output
+![](https://raw.github.com/Gittermans/Hallo/master/doc/wiki_images/screenshot_hallo_ws1.PNG)
