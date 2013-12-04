@@ -7,7 +7,7 @@ The most important configuration, is perhaps, the _SipListeningPoint_. This clas
 ###ISipProvider
 The ISipProvider interface behaves as a **facade**(software pattern), because it hides all inner RFC 3261 sip protocol details, and converts it into a API-user friendly interface. In more detail this interface allows you to send messages, create transactions and dialogs. Additionally this interface allows an external component to register itself, as a listener, to receive events that are happening in the stack.  It's the responsibilty of the SipProvider that these events get forwarded up to the level of the _ISipListener_. For example if a request is received, the SipProvider will invoke the ProcessRequest method on the registered ISipListener.
 ###Creating the message
-In order to compete this workshop, only one question remains unanswered. Who do we create the 'INVITE' message that we are going to send? 
+In order to compete this workshop, only one question remains unanswered. How do we create the 'INVITE' message that we are going to send? 
 A SIP message is quite a large object, so we would like some sort of builder or factory to help us out. This is where we recall our SipStack instance. It has methods that returns me all sorts of SIP-factory instances. Those factories are going to help me to build my message. Creating a sip message in **Hallo**, is done bottom up, starting off with SIP-addresses, then the SIP headers, and then finalize with the message itself.
 
 ### Start coding ...
