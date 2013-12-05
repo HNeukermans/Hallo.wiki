@@ -13,7 +13,7 @@ A SIP message is quite a large object, so we would like some sort of builder or 
 ### Start coding ...
 
 This piece of code shows a snippet from the class WorkShop1, which you can find in Hallo.WorkShops project.
-It creates 2 separate SIP providers, each listening on a different udp endpoint. Further more it register ,our listener against the provider of the receiver side.
+It creates 2 separate SIP providers, each listening on a different udp endpoint. Further more it registers our listener against the provider of the receiver side.
 ```csharp 
     _ipAddress = Dns.GetHostAddresses(string.Empty).Where(a => a.AddressFamily == AddressFamily.InterNetwork).First();  
             
