@@ -45,7 +45,7 @@ At receiver side, we are going to send an 'OK' response back to the 'REGISTER' r
 ```
 
 
-To prove the demo, we will write out trace messages to the console, in both our ISipListener ProcessRequest() and ProcessResponse() method. Note, that ProcessResponse is only invoked at sender side. The inverse is true for ProcessRequest. I might have well have used 2 separate ISipListener, one for receiver, the other for sender side. Consider this a practical demo convenience.
+To prove the demo, we will write out trace messages to the console, in both our ISipListener ProcessRequest() and ProcessResponse() method. Note, that ProcessResponse is only invoked at sender side. The inverse is true for ProcessRequest. I might have well have used 2 separate ISipListener, one for receiver, the other for sender side, but you may, consider this as a practical demo convenience.
 
 ```
             /*create a listener and register it against both providers*/
