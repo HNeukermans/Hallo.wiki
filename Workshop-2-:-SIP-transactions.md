@@ -17,7 +17,7 @@ This summarizes, what SIP transactions actually do: at sender side, send periodi
 
 Now, let me show you how to use transactions in Hallo.
 
-First we are going to create a request, only this time, it will not be an 'INVITE', as 'INVITE' requests, behave slightly different when it comes to transactions. We will use a 'REGISTER' request. This request must be send transactionally. To do this, we will first ask the _SipProvider _to create for us a _ClientTransaction_, by handing it over our request.
+First we are going to create a request, only this time, it will not be an 'INVITE', as 'INVITE' requests, behave slightly different when it comes to transactions. We will use a 'REGISTER' request. This request must be send transactionally. To do this, we will first ask the _SipProvider_ to create for us a _ClientTransaction_, by handing it over our request.
 Then all we have to do is invoke the _SendRequest_() method on the transaction. 
 
 At receiver side, we are going to send an 'OK' response back to the 'REGISTER' request. To do that, we will write inside our ISipListener ProcessRequest() method, code to create the OK response, then secondly, ask the SipProvider to create a ServerTransaction, and then let the _ServerTansaction _send the reponse.
