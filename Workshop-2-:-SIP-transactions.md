@@ -17,6 +17,51 @@ This summarizes, what SIP transactions actually do: at sender side, send periodi
 
 Now, let me show you how to use transactions in Hallo.
 
+First we are going to create a request, only this time, it will not be an 'INVITE', as 'INVITE' requests, behave slightly different when it comes to transactions. We will use a 'REGISTER' request. This request must be send transactionally. To do this, we will first ask the _SipProvider _to create for us a _ClientTransaction_, by handing it over our request.
+Then all we have to do is invoke the _SendRequest_() method on the transaction. 
+
+At receiver side, we are going to send an 'OK' response back to the 'REGISTER' request. To do that, we will write inside our ISipListener ProcessRequest() method, code to create the OK response, then secondly, ask the SipProvider to create a ServerTransaction, and then let the _ServerTansaction _send the reponse.
+
+```
+        public void ProcessRequest(SipRequestEvent requestEvent)
+        {
+            Console.WriteLine("Received '{0}' request", requestEvent.Request.CSeq.Command);
+
+            var okResponse = requestEvent.Request.CreateResponse(SipResponseCodes.x200_Ok);
+
+            var serverTransaction = _receiverProvider.CreateServerTransaction(requestEvent.Request);
+            serverTransaction.SendResponse(okResponse);
+            
+            /*instruct the sipprovider that we have already sent the response*/
+            requestEvent.IsSent = true;
+        }
+
+        public void ProcessResponse(SipResponseEvent responseEvent)
+        {
+            Console.WriteLine("Received '{0}' response, from '{1}' request", responseEvent.Response.StatusLine.ResponseCode, responseEvent.Response.CSeq.Command);
+        }
+```
 
 
+Also important, to prove, that both were indeed being received, we will write out a trace message to the console.
+Also dont forget to register the listener also against the _senderProvider.
+
+```
+            /*create a listener and register it against both providers*/
+            var listener = new WorkShop2Listener(_receiverProvider);
+            _receiverProvider.AddSipListener(listener);
+            _senderProvider.AddSipListener(listener);
+
+            /*create message*/
+            SipRequest request = CreateRequest(SipMethods.Register);
+            
+            /*create the transaction*/
+            var clientTransaction = _senderProvider.CreateClientTransaction(request);
+
+            /*send the request*/
+            clientTransaction.SendRequest();
+```
+When the workshop is run, you should see this
+
+![](https://raw.github.com/Gittermans/Hallo/master/doc/wiki_images/screenshot_hallo_ws2.PNG)
 
