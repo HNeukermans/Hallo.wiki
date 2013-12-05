@@ -13,9 +13,9 @@ One technic to solve this problem would be to repeatedly send a request message 
 Ok, true. Problem solved at sender side. But what about receiver side. The receiver has to send a response, reliably. How's that done? 
 Well, at receiver side, the response is sent, each time a request is received. Not receiving a request anymore, means the response is received, at sender side. 
 
-This summarizes, what SIP transactions actually do. At sender side, send periodically, at receiver side, send response on each received request, and reset the wait time. The first is responsibility of the  client-transaction, the latter, is the responsibility of the server-transaction.
+This summarizes, what SIP transactions actually do. At sender side, send periodically, at receiver side, send response on each received request, and reset the wait time. The first is responsibility of a client-transaction, the latter, is the responsibility of a server-transaction.
 
-Now lets write some code.
+Now, let me show you how to use transactions in Hallo.
 
 
 
