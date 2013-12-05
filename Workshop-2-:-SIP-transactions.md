@@ -17,6 +17,8 @@ This summarizes, what SIP transactions actually do: at sender side, send periodi
 
 Now, let me show you how to use transactions in Hallo.
 
+### Start coding...
+
 First we are going to create a request, only this time, it will not be an 'INVITE', as 'INVITE' requests, behave slightly different when it comes to transactions. We will use a 'REGISTER' request. This request must be send transactionally. To do this, we will first ask the _SipProvider_ to create for us a _ClientTransaction_, by handing it over our request.
 Then all we have to do is invoke the _SendRequest_() method on the transaction. 
 
@@ -61,6 +63,7 @@ Also dont forget to register the listener also against the _senderProvider.
             /*send the request*/
             clientTransaction.SendRequest();
 ```
+### The output
 When the workshop is run, you should see this
 
 ![](https://raw.github.com/Gittermans/Hallo/master/doc/wiki_images/screenshot_hallo_ws2.PNG)
