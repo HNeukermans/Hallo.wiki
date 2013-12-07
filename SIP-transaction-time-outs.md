@@ -1,4 +1,4 @@
-In workshop 2 we focussed on SIP transactions. I explained you why, you have to use them, and how that's done in Hallo. In this workshop I'm going to prove you that client transactions actually do retransmit the request, as long as the response is not received. The retransmission of the request by the (client) transaction, is not done endlessly. RFC 3261 dictates, that after, 32*T1, the transaction, will stop retransmitting, and go into TIME-OUT. (T1 defaults to 500 ms) How this happens in Hallo, is what i'm going to demonstrate:
+In workshop 2 we focussed on SIP transactions. I explained you why, you have to use them, and how that's done in Hallo. In this workshop I'm going to prove you that client transactions actually do retransmit the request, as long as the response is not received. The retransmission of the request by the (client) transaction, is not done endlessly. RFC 3261 dictates, that after, 32*T1, the transaction, will stop retransmitting, and go into _Time-out_. (T1 defaults to 500 ms) How this happens in Hallo, is what i'm going to demonstrate:
 
 ### Start coding...
 
