@@ -13,7 +13,7 @@ _observer1 =  _senderProvider.ObserveTxDiagnosticsInfo().Subscribe(WriteTxInfoTo
 _observer2 = _receiverProvider.ObserveTxDiagnosticsInfo().Subscribe(WriteTxInfoToLog);
 ```
 
-The subscribe method() returns you an IDisposable object. This object alows you to unsubscribe from the observable, by calling Dispose().
+The subscribe() method returns you an IDisposable object. This object allows you to unsubscribe from the observable, by calling Dispose().
 
 ### The output
 
