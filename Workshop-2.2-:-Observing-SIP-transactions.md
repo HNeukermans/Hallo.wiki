@@ -19,7 +19,7 @@ The subscribe method() returns you an IDisposable object. This object alows you 
 
 ![](https://raw.github.com/Gittermans/Hallo/master/doc/wiki_images/screenshot_hallo_ws22.PNG)
 
-(Tip) If you are just interested in the **_Completed _**events, all you need to do is write 
+(Tip) If you are just interested in the **Completed** events, all you need to do is write 
 ```
 _observer1 = _senderProvider.ObserveTxDiagnosticsInfo()
 .Where((e) => e.Value.CurrentState == SipTransactionStateName.Completed)
