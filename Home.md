@@ -5,6 +5,7 @@ On the menu, I have some workshops prepared for you. The workshops will first gu
 * Workshop 1: [INVITE world](https://github.com/Gittermans/Hallo/wiki/Workshop-1-:-'INVITE'-world)
 * Workshop 2: [SIP transactions](https://github.com/Gittermans/Hallo/wiki/Workshop-2-:-SIP-transactions)
 * Workshop 2.1: [SIP transaction time-outs](https://github.com/Gittermans/Hallo/wiki/Workshop-2.1:-SIP-transaction-time-outs)
+* Workshop 2.2: [Observing SIP transactions](https://github.com/Gittermans/Hallo/wiki/Workshop-2.2-:-Observing-SIP-transactions)
 * Workshop 3: [SIP dialogs]
 
 
