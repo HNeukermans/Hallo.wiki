@@ -13,10 +13,14 @@ _observer1 =  _senderProvider.ObserveTxDiagnosticsInfo().Subscribe(WriteTxInfoTo
 _observer2 = _receiverProvider.ObserveTxDiagnosticsInfo().Subscribe(WriteTxInfoToLog);
 ```
 
+The subscribe method() returns you an IDisposable object. This object alows you to unsubscribe from the observable, by calling Dispose().
+
 If you are just interested in the **_Completed _**events, all you need to do is write 
-``
-_senderProvider.ObserveTxDiagnosticsInfo().Where((e) => e.Value.CurrentState == SipTransactionStateName.Completed).Subscribe(OnNext);
-``
+```
+_observer1 = _senderProvider.ObserveTxDiagnosticsInfo()
+.Where((e) => e.Value.CurrentState == SipTransactionStateName.Completed)
+.Subscribe(OnNext);
+```
 
 ### The output
 
