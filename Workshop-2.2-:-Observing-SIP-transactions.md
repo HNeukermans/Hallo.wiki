@@ -7,10 +7,11 @@ Hallo, exposes the transactions in the table, and their related state changes, b
 
 For this workshop, you need to reference 'System.Reactive.Core', 'System.Reactive.Interfaces' and 'System.Reactive.Linq'. Also add the 'System.Reactive.Linq' namespace, to get access to all linq extension methods.
 To start observing, you need to use the _ObserveTxDiagnosticsInfo_() method on the ISipProvider, like so...
-``
-_senderProvider.ObserveTxDiagnosticsInfo().Subscribe(WriteTxInfoToLog);
-_receiverProvider.ObserveTxDiagnosticsInfo().Subscribe(WriteTxInfoToLog);
-``
+```
+_observer1 =  _senderProvider.ObserveTxDiagnosticsInfo().Subscribe(WriteTxInfoToLog);
+
+_observer2 = _receiverProvider.ObserveTxDiagnosticsInfo().Subscribe(WriteTxInfoToLog);
+```
 
 If you are just interested in the **_Completed _**events, all you need to do is write 
 ``
