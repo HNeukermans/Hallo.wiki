@@ -1,4 +1,4 @@
-May I introduce you to 'Hallo'. 'Hallo' is the name for my code project, that codes around the SIP protocol. In essence, 'Hallo' is nothing more then just another SIP stack, only this time, it's mine.
+May I introduce you to 'Hallo'. 'Hallo' is the name for my code project, that codes around the SIP protocol. In essence, 'Hallo' is nothing more then just another SIP stack, only this one has my personal contributions.
 
 On the menu, I have some workshops prepared for you. The workshops will first guide you through some core concepts in 'Hallo' and then invite you to turn it into real coding practice.
 
