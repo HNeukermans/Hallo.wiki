@@ -1,4 +1,4 @@
-Let me introduce you my framework in a very familiar fashion: 'The hello world application'. Hmm... only one problem...in the SIP world 'Hello' messages do not exist. Therefore, I can't use a 'Hello' message, but instead I will send out an 'INVITE' to the world. Readers familiar with SIP and RFC 3261, will immediately understand 'the why' of this. If not, then, first read RFC 3261. 
+Let me introduce you my framework in a very familiar fashion: 'The hello world application'. Hmm... only one problem...in the SIP world 'Hello' messages do not exist. for that reason, I will send out an 'INVITE' to the world. Readers familiar with SIP and RFC 3261, will immediately understand 'the why' of this. If not, then, first read RFC 3261. 
 ### SipStack
 The very beginning of each '**Hallo**' application starts off, with a class called _SipStack_. 
 This class behaves as a **builder**(= software pattern), because it will build ous all primary components engaged in a SIP system. In order to know how to build those blocks for you, the API-user needs to  provide it with configuration, first. 
