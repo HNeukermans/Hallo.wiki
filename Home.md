@@ -1,6 +1,6 @@
 'Hallo' is the name for my code project, that codes around the SIP protocol. 
 
-On the menu, I have some workshops prepared for you. The workshops will first guide you through some core concepts in 'Hallo' and then invite you to turn it into real coding practice.
+I have some workshops prepared for you. The workshops will first guide you through some core concepts in 'Hallo' and then invite you to turn it into real coding practice.
 
 * Workshop 1: [INVITE world](https://github.com/Gittermans/Hallo/wiki/Workshop-1-:-'INVITE'-world)
 * Workshop 2: [SIP transactions](https://github.com/Gittermans/Hallo/wiki/Workshop-2-:-SIP-transactions)
